@@ -93,7 +93,7 @@ sh install.sh`;
 			<details class="script-details">
 				<summary>
 					<Icon name="code" size={14} /> Read the full install script
-					<span class="legal faint" style="font-size: 10px; font-family: var(--mono)">209 lines</span>
+					<span class="legal faint" style="font-size: 10px; font-family: var(--mono)">{fullScript.trim().split('\n').length} lines</span>
 					<Icon name="chevron" size={13} class="chev" />
 				</summary>
 				<div class="body">

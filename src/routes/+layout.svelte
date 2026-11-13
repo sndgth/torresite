@@ -22,6 +22,11 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={`${site.url}${page.url.pathname}`} />
 	<meta property="og:image" content={`${site.url}/screenshot.png`} />
+	<meta property="og:image:width" content="1380" />
+	<meta property="og:image:height" content="880" />
+	<meta property="og:image:alt" content="Torre's dashboard" />
+	<meta name="twitter:title" content="Torre — Torrents, ready to play." />
+	<meta name="twitter:description" content="A native torrent cinema for Linux: scraping, a real library, a built-in BitTorrent client and a native player." />
 	<link rel="canonical" href={`${site.url}${page.url.pathname}`} />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
