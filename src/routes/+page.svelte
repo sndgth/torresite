@@ -305,8 +305,8 @@
 				<span class="eyebrow">Get started</span>
 				<h2 style="margin-top: 10px">Your next watch is one magnet away.</h2>
 				<p>
-					Install Torre for your user, let the first scrape run, and press Play. It streams while it
-					downloads and stays on disk if you keep it.
+					Install Torre for your user, let the first scrape run, and press Play. It streams from a
+					bounded RAM window and only writes to disk when you press Download.
 				</p>
 			</div>
 			<div class="cta-actions">

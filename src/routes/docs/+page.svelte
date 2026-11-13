@@ -158,6 +158,11 @@ torre`;
 				Press <kbd class="inline-code">⌘/Ctrl R</kbd> or the <strong>Scrape now</strong> button at any
 				time. <strong>Stop</strong> cancels the current run and keeps everything saved so far.
 			</p>
+			<p>
+				The dashboard opens sorted by <strong>upload time</strong>, newest first. Scraping walks each
+				uploader's pages in the same order. Switch to <strong>Recently scraped</strong> from the top
+				bar if you want the order in which Torre indexed things.
+			</p>
 			<div class="callout">
 				<Icon name="sparkles" size={16} />
 				<span>
@@ -209,6 +214,12 @@ torre`;
 				pieces are available.
 			</p>
 			<p>
+				Streaming does <strong>not</strong> write the playing file to disk. A bounded window of pieces
+				(512 MB by default) is kept in RAM. Pieces behind the playhead are evicted; if you seek back
+				into one, it is downloaded again. Only <strong>Download</strong> writes media to the media
+				folder.
+			</p>
+			<p>
 				Nothing is copied to a remote service. The only network traffic is the BitTorrent swarm and
 				the original uploader page.
 			</p>
@@ -227,6 +238,12 @@ torre`;
 				Change the mode from the player's bottom bar or in Settings. The stream restarts with the new
 				mode. If the in-app player cannot open a format, copy the stream URL from the player's top bar
 				and paste it into VLC.
+			</p>
+			<h3>Playback speed</h3>
+			<p>
+				The speed button in the player bar cycles through <strong>1.0×</strong>,
+				<strong>1.5×</strong> and <strong>2.0×</strong>. The speed is kept when you switch files or
+				restart the stream.
 			</p>
 			<div class="callout">
 				<Icon name="terminal" size={16} />
@@ -247,9 +264,10 @@ torre`;
 		<section class="doc-section" id="downloads">
 			<h2>Downloads <a class="anchor" href="#downloads">#</a></h2>
 			<p>
-				<strong>Download</strong> adds the torrent and marks every file for download, then takes you
-				to the Downloads page. That page is the real client: progress, rates, ETA, connected seeders,
-				peers, swarm size, pieces, per-file completion and a live peer table.
+				<strong>Download</strong> adds the torrent, switches from the RAM stream cache to the media
+				folder, and marks every file for download. It then takes you to the Downloads page: progress,
+				rates, ETA, connected seeders, peers, swarm size, pieces, per-file completion and a live peer
+				table. Download is the only path that keeps media on disk.
 			</p>
 			<ul>
 				<li><strong>Pause</strong> stops data transfer but keeps the torrent and its pieces.</li>
@@ -301,10 +319,12 @@ torre`;
 			<table class="doc-table">
 				<thead><tr><th>Setting</th><th>What it changes</th></tr></thead>
 				<tbody>
-					<tr><td>Media folder</td><td>Where streaming and downloads write files. New torrents use the new folder.</td></tr>
+					<tr><td>Media folder</td><td>Where downloads write files. Streaming works in RAM and does not write the playing file.</td></tr>
 					<tr><td>Playback mode</td><td>Auto, Direct, Remux or Transcode default for the player.</td></tr>
 					<tr><td>FFmpeg path</td><td>Optional path to an FFmpeg binary; empty finds it on PATH.</td></tr>
 					<tr><td>Resume</td><td>Keep the position of every video for Continue watching.</td></tr>
+					<tr><td>Stream cache</td><td>RAM used by streaming, 64 MB to 4 GB. Default 512 MB; older pieces are evicted.</td></tr>
+					<tr><td>Playback speed</td><td>1.0×, 1.5× or 2.0× from the player bar.</td></tr>
 					<tr><td>Seeding</td><td>Upload completed downloads while Torre is open.</td></tr>
 					<tr><td>Peers per torrent</td><td>Connection cap; higher can be faster but uses more resources.</td></tr>
 					<tr><td>Ask before removing</td><td>Confirm before a download and its files leave the app.</td></tr>
@@ -340,8 +360,8 @@ torre`;
 					<tr><td>~/.local/torre.app</td><td>The install script's copy of the app and libSqlitecore.so.</td></tr>
 					<tr><td>~/.local/bin/torre</td><td>The command the install script links.</td></tr>
 					<tr><td>~/.config/Torre/torre.db</td><td>The SQLite library, downloads, watchlist, resume points and settings.</td></tr>
-					<tr><td>~/.config/Torre/transcodes</td><td>Temporary HLS files from FFmpeg; clear from Settings.</td></tr>
-					<tr><td>~/Downloads/Torre</td><td>Default media folder. Each torrent gets its own subfolder.</td></tr>
+					<tr><td>~/.config/Torre/transcodes</td><td>Temporary HLS files from FFmpeg; clear from Settings. Not used by Linux Direct playback.</td></tr>
+					<tr><td>~/Downloads/Torre</td><td>Default folder for complete downloads. Streamed pieces stay in RAM.</td></tr>
 					<tr><td>/opt/torre</td><td>The packaged .deb/.rpm location.</td></tr>
 				</tbody>
 			</table>

@@ -2,7 +2,7 @@ export const site = {
 	name: 'Torre',
 	tagline: 'Torrents, ready to play.',
 	description:
-		'A native torrent cinema for Linux. Scrape the uploaders you follow, keep a real library, and stream while it downloads.',
+		'A native torrent cinema for Linux. Scrape the uploaders you follow, keep a real library, and stream without filling the disk.',
 	version: '0.1.0',
 	url: 'https://torre.app',
 	repo: 'https://github.com/torre-app/torre',
@@ -54,14 +54,14 @@ export const features: Feature[] = [
 	},
 	{
 		icon: 'zap',
-		title: 'Stream while it downloads',
-		body: 'The built-in anacrolix/torrent client serves the file over a loopback HTTP server with byte ranges, so seeking works while the pieces arrive.',
-		tag: 'byte ranges'
+		title: 'Stream without filling the disk',
+		body: 'The built-in anacrolix/torrent client keeps a bounded window of pieces in RAM and serves it over loopback HTTP. Old pieces are evicted, so a 20 GB release never has to land on disk.',
+		tag: 'RAM cache'
 	},
 	{
 		icon: 'play',
 		title: 'A native video player',
-		body: 'Full-screen, resume, volume, file switching and a real clock. GStreamer plays the original MKV or HEVC on Linux; FFmpeg handles the formats it cannot.',
+		body: 'Full-screen, resume, volume, file switching and playback at 1.0×, 1.5× or 2.0×. GStreamer plays the original MKV or HEVC on Linux; FFmpeg handles the formats it cannot.',
 		tag: 'native UI'
 	},
 	{
@@ -85,7 +85,7 @@ export const features: Feature[] = [
 	{
 		icon: 'settings',
 		title: 'Yours to configure',
-		body: 'Change the media folder, add uploaders, set pages per scrape, toggle seeding, cap peers per torrent and choose dark, light or system.',
+		body: 'Change the download folder, set the RAM stream cache, add uploaders, choose pages per scrape, toggle seeding and pick dark, light or system.',
 		tag: 'settings'
 	}
 ];
@@ -169,6 +169,7 @@ export const shortcuts = [
 	{ keys: 'Space / K', action: 'Play or pause in the player' },
 	{ keys: '← / →', action: 'Seek 10 seconds' },
 	{ keys: 'M', action: 'Mute or unmute' },
+	{ keys: '1.0× → 1.5× → 2.0×', action: 'Cycle playback speed from the player bar' },
 	{ keys: 'F', action: 'Enter or leave full screen' },
 	{ keys: 'Esc', action: 'Leave full screen, or stop the player' }
 ];
@@ -187,8 +188,8 @@ export const faqs = [
 		a: 'Seeding is on by default and can be turned off in Settings. Streaming-only sessions do not upload. Completed downloads stay available to the swarm while Torre is open and seeding is enabled.'
 	},
 	{
-		q: 'Where does Torre save media?',
-		a: 'Everything goes to the media folder in Settings, ~/Downloads/Torre by default. Streaming writes a growing file there; a complete download keeps the whole torrent. You can change the folder at any time, though active torrents keep the folder they started in.'
+		q: 'Does streaming fill my disk?',
+		a: 'No. Playback keeps a bounded window of pieces in RAM, 512 MB by default and configurable between 64 MB and 4 GB. Pieces behind the playhead are evicted and re-downloaded if you seek back. Only Download writes media to the media folder, ~/Downloads/Torre by default.'
 	},
 	{
 		q: 'Can I use another video player?',
@@ -274,7 +275,7 @@ export const architecture = [
 	{ label: 'UI', value: 'MyGo native UI — Go only, GPU-rendered, no webview' },
 	{ label: 'Torrent', value: 'anacrolix/torrent — DHT, trackers, PEX, seeding, piece priorities' },
 	{ label: 'Library', value: 'SQLite through MyGo’s native plugin' },
-	{ label: 'Streaming', value: 'Loopback HTTP server with byte-range responses' },
+	{ label: 'Streaming', value: 'Bounded RAM piece cache + loopback HTTP range server' },
 	{ label: 'Conversion', value: 'FFmpeg → HLS, optional and only when the player needs it' },
 	{ label: 'Platform', value: 'Linux x86_64 · Windows and macOS cross-compile' }
 ];
