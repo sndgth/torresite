@@ -45,6 +45,40 @@ sh static/install.sh --file /path/to/torre-0.1.0-linux-amd64.tar.gz --prefix /tm
 sh static/install.sh --prefix /tmp/torre-test --uninstall
 ```
 
+## Deploy
+
+The site is a fully static build, so it deploys anywhere. On Vercel it uses the
+repo-root `vercel.json`:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Other (set by `vercel.json` → `framework: null`) |
+| Install command | `npm ci` |
+| Build command | `npm run build` |
+| Output directory | `build` |
+| Node.js | `>=22.12.0` (`engines` in `package.json`) |
+
+`vercel.json` deliberately disables the SvelteKit preset: `adapter-static` writes
+plain HTML to `build/`, not Vercel's `.vercel/output` Build Output API, so the
+SvelteKit preset would fail with a missing output directory.
+
+Deploy from the CLI:
+
+```sh
+npm i -g vercel
+vercel            # preview deployment
+vercel --prod     # production deployment
+```
+
+Or import `sndgth/torresite` at [vercel.com/new](https://vercel.com/new) and keep
+the settings above. If an older Vercel project already exists, delete the
+SvelteKit framework preset in **Settings → Build & Development Settings** and
+redeploy — the `vercel.json` values take precedence once it is committed.
+
+Canonical and Open Graph URLs come from `site.url` in `src/lib/site.ts`. Change
+that one value when the production domain differs from `https://torre.app`, and
+update `static/sitemap.xml` and `static/robots.txt` to match.
+
 ## Notes
 
 - `static/screenshot.png` is the app screenshot used in the hero.
