@@ -1,70 +1,57 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Icon from './Icon.svelte';
-	import { nav, site } from './site';
-
-	let open = $state(false);
-	let scrolled = $state(false);
+	import { site } from './site';
 
 	function active(href: string) {
-		if (href.startsWith('/#')) return false;
-		return page.url.pathname === href || page.url.pathname === href.replace(/\/$/, '');
-	}
-
-	function close() {
-		open = false;
+		const path = page.url.pathname;
+		if (href === '/') return path === '/';
+		return path === href || path === href.replace(/\/$/, '') || path.startsWith(href);
 	}
 </script>
 
-<svelte:window onscroll={() => (scrolled = window.scrollY > 8)} />
+<aside class="sidebar" aria-label="Site navigation">
+	<a class="sidebar-logo" href="/" aria-label="Torre home">
+		<Icon name="play" size={24} />
+	</a>
 
-<header class="nav-wrap" class:scrolled>
-	<div class="container nav">
-		<a class="brand" href="/" aria-label="Torre home" onclick={close}>
-			<span class="brand-mark"><Icon name="play" size={16} /></span>
-			<span>
-				<span class="brand-name">TORRE</span>
-				<span class="brand-sub">torrent cinema</span>
-			</span>
+	<nav class="sidebar-tabs" aria-label="Main navigation">
+		<a class="sidebar-tab" class:active={active('/')} href="/" aria-current={active('/') ? 'page' : undefined}>
+			<Icon name="film" size={18} />
+			<span>home</span>
 		</a>
+		<a
+			class="sidebar-tab"
+			class:active={active('/install/')}
+			href="/install/"
+			aria-current={active('/install/') ? 'page' : undefined}
+		>
+			<Icon name="download" size={18} />
+			<span>install</span>
+		</a>
+		<a
+			class="sidebar-tab"
+			class:active={active('/docs/')}
+			href="/docs/"
+			aria-current={active('/docs/') ? 'page' : undefined}
+		>
+			<Icon name="book" size={18} />
+			<span>docs</span>
+		</a>
+		<a class="sidebar-tab" href={site.repo} target="_blank" rel="noreferrer">
+			<Icon name="github" size={18} />
+			<span>github</span>
+		</a>
+	</nav>
 
-		<nav class="nav-links" aria-label="Main navigation">
-			{#each nav as item}
-				<a class="nav-link" class:active={active(item.href)} href={item.href}>{item.label}</a>
-			{/each}
-			<a class="nav-link" href={site.repo} target="_blank" rel="noreferrer">GitHub</a>
-		</nav>
-
-		<div class="nav-actions">
-			<span class="nav-version"><span class="dot"></span>v{site.version}</span>
-			<a class="btn btn-primary btn-small" href="/install/">
-				<Icon name="download" size={14} />
-				Download Torre
-			</a>
-			<button
-				class="menu-btn"
-				type="button"
-				aria-label={open ? 'Close menu' : 'Open menu'}
-				aria-expanded={open}
-				onclick={() => (open = !open)}
-			>
-				{#if open}
-					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-				{:else}
-					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-				{/if}
-			</button>
-		</div>
-	</div>
-
-	<div class="container mobile-menu" class:open>
-		{#each nav as item}
-			<a href={item.href} onclick={close}>{item.label}</a>
-		{/each}
-		<a href={site.repo} target="_blank" rel="noreferrer" onclick={close}>GitHub</a>
-		<a class="btn btn-primary" href="/install/" onclick={close}>
-			<Icon name="download" size={15} />
-			Download Torre
+	<div class="sidebar-bottom">
+		<a class="sidebar-tab" href={site.releases} target="_blank" rel="noreferrer">
+			<Icon name="sparkles" size={18} />
+			<span>releases</span>
+		</a>
+		<a class="sidebar-tab" href={`${site.repo}/issues`} target="_blank" rel="noreferrer">
+			<Icon name="alert" size={18} />
+			<span>issues</span>
 		</a>
 	</div>
-</header>
+</aside>

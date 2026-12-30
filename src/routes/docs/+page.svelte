@@ -45,7 +45,7 @@ sh torre/install.sh`;
 		<h1>Documentation</h1>
 		<p>
 			Everything you need to install Torre, understand the library, and get a stubborn release to
-			play. Short, specific, and written for Linux.
+			play. Short, specific, and written for Linux, macOS and Windows.
 		</p>
 	</div>
 </section>

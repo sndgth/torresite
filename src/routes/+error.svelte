@@ -19,8 +19,8 @@
 			: message}
 	</p>
 	<div class="actions">
-		<a class="btn primary" href="/">Back to the homepage</a>
-		<a class="btn ghost" href="/docs/">Read the docs</a>
+		<a class="btn btn-primary" href="/">Back to the homepage</a>
+		<a class="btn btn-ghost" href="/docs/">Read the docs</a>
 	</div>
 </section>
 
@@ -28,71 +28,31 @@
 	.wrap {
 		max-width: 720px;
 		margin: 0 auto;
-		padding: 160px 24px 140px;
+		padding: 120px 24px;
 		text-align: center;
 	}
-
 	.code {
-		margin: 0 0 18px;
-		font-family: var(--mono);
-		font-size: clamp(56px, 12vw, 110px);
-		font-weight: 700;
+		margin: 0 0 16px;
+		color: var(--secondary);
+		font-size: clamp(48px, 11vw, 88px);
+		font-weight: 500;
 		line-height: 1;
 		letter-spacing: -0.04em;
-		background: linear-gradient(135deg, var(--pink-3), var(--pink-2));
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
 	}
-
 	h1 {
-		margin: 0 0 14px;
-		font-size: clamp(24px, 4vw, 34px);
-		letter-spacing: -0.02em;
+		margin: 0 0 12px;
+		font-size: clamp(22px, 3.5vw, 30px);
 	}
-
 	.lede {
-		margin: 0 auto 34px;
 		max-width: 52ch;
-		color: var(--muted);
+		margin: 0 auto 26px;
+		color: var(--gray);
+		font-size: 13px;
 	}
-
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 12px;
 		justify-content: center;
-	}
-
-	.btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 12px 22px;
-		border-radius: 999px;
-		font-weight: 600;
-		font-size: 15px;
-		text-decoration: none;
-		border: 1px solid var(--line-strong);
-		transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-	}
-
-	.btn:hover {
-		transform: translateY(-1px);
-	}
-
-	.primary {
-		background: linear-gradient(135deg, var(--pink), var(--pink-2));
-		border-color: transparent;
-		color: #fff;
-	}
-
-	.ghost {
-		background: var(--surface);
-		color: var(--text);
-	}
-
-	.ghost:hover {
-		background: var(--surface-2);
+		gap: 9px;
 	}
 </style>
