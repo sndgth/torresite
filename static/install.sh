@@ -11,7 +11,7 @@ set -eu
 
 NAME="Torre"
 SLUG="torre"
-VERSION="${TORRE_VERSION:-0.1.0}"
+VERSION="${TORRE_VERSION:-0.3.0}"
 BASE_URL="${TORRE_BASE_URL:-}"
 PREFIX="${TORRE_PREFIX:-$HOME/.local}"
 APP_DIR="$PREFIX/$SLUG.app"
@@ -69,7 +69,7 @@ else
 	DATA_HOME="$PREFIX/share"
 fi
 DESKTOP_FILE="$DATA_HOME/applications/$SLUG.desktop"
-[ -n "$BASE_URL" ] || BASE_URL="https://github.com/torre-app/torre/releases/download/v$VERSION"
+[ -n "$BASE_URL" ] || BASE_URL="https://github.com/sndgth/torre/releases/download/v$VERSION"
 
 [ "$(uname -s)" = "Linux" ] || fail "$NAME runs on Linux"
 
@@ -187,8 +187,8 @@ if command -v update-desktop-database >/dev/null 2>&1; then
 	update-desktop-database "$DATA_HOME/applications" >/dev/null 2>&1 || true
 fi
 
-if ! ldconfig -p 2>/dev/null | grep -q 'libgtk-3'; then
-	say "warning: GTK 3 was not found. Install libgtk-3-0 (or your distribution's equivalent)."
+if ! ldconfig -p 2>/dev/null | grep -q 'libgtk-4'; then
+	say "warning: GTK 4 was not found. Install libgtk-4-1 4.14 or newer (or your distribution's equivalent)."
 fi
 if ! ldconfig -p 2>/dev/null | grep -q 'libgstreamer-1.0'; then
 	say "warning: GStreamer was not found. Install the base, good and libav plugins for playback."

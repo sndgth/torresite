@@ -1,14 +1,14 @@
 <script lang="ts">
 	import CodeBlock from '#lib/CodeBlock.svelte';
 	import Icon from '#lib/Icon.svelte';
-	import { installOptions, installSteps, site } from '#lib/site';
+	import { downloads, installOptions, installSteps, releaseAsset, site } from '#lib/site';
 	import installScript from '../../../static/install.sh?raw';
 
 	let active = $state('script');
 	let selected = $derived(installOptions.find((option) => option.id === active) ?? installOptions[0]);
 
 	const fullScript = installScript;
-	const manual = `curl -fsSL https://torre.app/install.sh -o install.sh
+	const manual = `curl -fsSL ${site.url}/install.sh -o install.sh
 less install.sh
 sh install.sh`;
 	const uninstall = `sh install.sh --uninstall`;
@@ -18,14 +18,14 @@ sh install.sh`;
 	<title>Install Torre on Linux — {site.name}</title>
 	<meta
 		name="description"
-		content="Install Torre on Linux with a user-local script, Debian package, RPM, Arch PKGBUILD or tarball."
+		content="Install Torre on Linux with a user-local script, Debian package, RPM, Arch PKGBUILD or tarball. macOS and Windows installers ship with every release."
 	/>
 </svelte:head>
 
 <section class="install-hero">
 	<div class="container">
 		<div class="crumbs" style="margin-bottom: 18px">
-			<span class="eyebrow">Install · v{site.version} · Linux x86_64</span>
+			<span class="eyebrow">Install · v{site.version} · Linux amd64 / arm64</span>
 		</div>
 		<h1>Install Torre.<br /><span class="grad">Keep your library.</span></h1>
 		<p>
@@ -53,6 +53,31 @@ sh install.sh`;
 <div class="container install-layout">
 	<div class="install-main">
 		<div class="install-step">
+			<div class="step-label"><span>↓</span> Direct downloads</div>
+			<h2>Every platform, one release.</h2>
+			<p>
+				Every version ships Linux packages, a universal macOS disk image and a Windows
+				setup program from the same tag, with a <a class="inline-link" href={releaseAsset('SHA256SUMS')}>SHA256SUMS</a>
+				file.
+			</p>
+			<div class="download-grid">
+				{#each downloads as item}
+					<a class="download-card" href={releaseAsset(item.file)}>
+						<span class="download-icon"><Icon name={item.icon} size={18} /></span>
+						<span class="download-copy">
+							<b>{item.label}</b>
+							<span>{item.detail}</span>
+						</span>
+						<Icon name="download" size={15} />
+					</a>
+				{/each}
+			</div>
+			<p class="small faint">
+				Prefer the release page? <a class="inline-link" href={site.releases}>Browse all assets on GitHub</a>.
+			</p>
+		</div>
+
+		<div class="install-step">
 			<div class="step-label"><span>1</span> Choose a method</div>
 			<h2>One line, or your package manager.</h2>
 			<div class="tabs" role="tablist" aria-label="Install methods">
@@ -70,7 +95,7 @@ sh install.sh`;
 				{/each}
 			</div>
 			<p>{selected.blurb}</p>
-			<CodeBlock code={selected.code} label={selected.label} source={selected.id === 'script' ? 'torre.app/install.sh' : 'GitHub release'} />
+			<CodeBlock code={selected.code} label={selected.label} source={selected.id === 'script' ? 'torresite.vercel.app/install.sh' : 'GitHub release'} />
 			<p class="small faint">{selected.note}</p>
 		</div>
 
@@ -117,8 +142,9 @@ sh install.sh`;
 			<div class="callout" style="margin-top: 4px">
 				<Icon name="info" size={16} />
 				<span>
-					The package and script install the runtime dependencies on Debian and Ubuntu. On other
-					distributions, install GTK 3 and GStreamer base, good and libav; FFmpeg is optional.
+					The .deb and .rpm pull their runtime dependencies. Install GTK 4.14 and GStreamer base,
+					good and libav on other distributions; FFmpeg and FFprobe are optional but recommended for
+					Remux, Transcode and embedded subtitles.
 				</span>
 			</div>
 		</div>
@@ -142,13 +168,18 @@ sh install.sh`;
 
 		<div class="install-step">
 			<div class="step-label"><span>5</span> Other platforms</div>
-			<h2>Linux today. Windows and macOS from source.</h2>
+			<h2>Linux, macOS and Windows.</h2>
 			<p>
-				Torre is built with Go and MyGo, and the source cross-compiles for Windows and macOS. The
-				current release ships and tests Linux first. If you have Go 1.27+ and the project source:
+				Torre is built with Go and MyGo. Every release ships Linux amd64 and arm64 packages, a
+				universal macOS disk image and a Windows setup program, alongside a
+				<code class="inline-code">SHA256SUMS</code> file. On macOS, open the disk image and drag Torre
+				into Applications. On Windows, run the setup program.
+			</p>
+			<p>
+				The source cross-compiles too. If you have Go 1.27+ and the project source:
 			</p>
 			<CodeBlock
-				code={`go tool mygo build -platform linux/amd64
+				code={`go tool mygo build -platform linux/amd64,linux/arm64
 go tool mygo build -platform windows/amd64
 go tool mygo build -platform darwin/universal`}
 				label="build from source"
@@ -176,7 +207,7 @@ go tool mygo build -platform darwin/universal`}
 		</div>
 		<div class="aside-card">
 			<h3><Icon name="alert" size={14} /> Requirements</h3>
-			<p>GTK 3 and GStreamer base/good/libav. FFmpeg for remux and transcode. All declared by the .deb and .rpm.</p>
+			<p>GTK 4.14 and GStreamer base/good/libav. FFmpeg and FFprobe for remux, transcode and embedded subtitles.</p>
 		</div>
 		<div class="aside-card">
 			<h3><Icon name="terminal" size={14} /> Shortcuts after install</h3>

@@ -1520,6 +1520,74 @@ code {
 	white-space: nowrap;
 }
 
+
+.inline-link {
+	color: var(--pink-3);
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 106, 184, 0.4);
+	text-underline-offset: 3px;
+}
+.inline-link:hover {
+	color: #fff;
+}
+.download-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-top: 4px;
+}
+.download-card {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding: 12px 14px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.028);
+	color: var(--text);
+	transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.download-card:hover {
+	border-color: var(--line-strong);
+	background: rgba(255, 255, 255, 0.055);
+	transform: translateY(-1px);
+}
+.download-icon {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	background: rgba(255, 45, 149, 0.12);
+	color: var(--pink-3);
+	flex: 0 0 auto;
+}
+.download-copy {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+}
+.download-copy b {
+	font-size: 12.5px;
+	font-weight: 650;
+	line-height: 1.2;
+}
+.download-copy span {
+	font-size: 10.5px;
+	color: var(--muted);
+	line-height: 1.35;
+}
+.download-card > svg {
+	color: var(--faint);
+	flex: 0 0 auto;
+}
+@media (max-width: 720px) {
+	.download-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* Install page */
 .install-hero {
 	padding: 64px 0 30px;

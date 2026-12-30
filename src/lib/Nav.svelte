@@ -39,7 +39,7 @@
 			<span class="nav-version"><span class="dot"></span>v{site.version}</span>
 			<a class="btn btn-primary btn-small" href="/install/">
 				<Icon name="download" size={14} />
-				Get Linux build
+				Download Torre
 			</a>
 			<button
 				class="menu-btn"
@@ -64,7 +64,7 @@
 		<a href={site.repo} target="_blank" rel="noreferrer" onclick={close}>GitHub</a>
 		<a class="btn btn-primary" href="/install/" onclick={close}>
 			<Icon name="download" size={15} />
-			Get Linux build
+			Download Torre
 		</a>
 	</div>
 </header>

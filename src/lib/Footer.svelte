@@ -15,13 +15,12 @@
 					</span>
 				</a>
 				<p>
-					A native torrent cinema for Linux. Built in Go with MyGo, a full BitTorrent client and a
-					local-first library. No account, no server, no telemetry.
+					A native torrent cinema for Linux, macOS and Windows. Built in Go with MyGo, a full BitTorrent client and a local-first library. No account, no server, no telemetry.
 				</p>
 				<span class="tag-row">
 					<span class="pill neutral">v{site.version}</span>
 					<span class="pill neutral">MIT</span>
-					<span class="pill neutral">Linux</span>
+					<span class="pill neutral">Linux · macOS · Windows</span>
 				</span>
 			</div>
 

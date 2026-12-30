@@ -10,21 +10,21 @@
 		steps
 	} from '#lib/site';
 
-	const install = `curl -fsSL https://torre.app/install.sh | sh`;
+	const install = `curl -fsSL ${site.url}/install.sh | sh`;
 </script>
 
 <svelte:head>
 	<title>{site.name} — {site.tagline}</title>
 	<meta
 		name="description"
-		content="Torre is a native torrent cinema for Linux. Scrape the uploaders you follow, keep a real library, and stream while it downloads."
+		content="Torre is a native torrent cinema for Linux, macOS and Windows. Scrape the uploaders you follow, discover torrents on The Pirate Bay, keep a real library, and stream while it downloads."
 	/>
 </svelte:head>
 
 <section class="hero">
 	<div class="container-wide hero-grid">
 		<div class="hero-copy">
-			<span class="eyebrow reveal">Native torrent cinema for Linux</span>
+			<span class="eyebrow reveal">Native torrent cinema</span>
 			<h1 class="reveal reveal-2">
 				Torrents,<br /><span class="grad">ready to play.</span>
 			</h1>
@@ -36,7 +36,7 @@
 			<div class="hero-actions reveal reveal-3">
 				<a class="btn btn-primary" href="/install/">
 					<Icon name="download" size={16} />
-					Install on Linux
+					Download Torre
 				</a>
 				<a class="btn btn-ghost" href="/docs/">
 					<Icon name="book" size={16} />
@@ -45,13 +45,13 @@
 			</div>
 
 			<div class="hero-meta reveal reveal-4">
-				<span><Icon name="linux" size={13} /> Linux · x86_64</span>
+				<span><Icon name="linux" size={13} /> Linux · macOS · Windows</span>
 				<span class="sep"></span>
 				<span>v{site.version}</span>
 				<span class="sep"></span>
 				<span>{site.license} licensed</span>
 				<span class="sep"></span>
-				<span>GTK 3 + GStreamer</span>
+				<span>GTK 4.14 + GStreamer</span>
 			</div>
 
 			<div class="hero-install reveal reveal-4">
@@ -64,7 +64,7 @@
 					<span>from a first five-page scrape</span>
 				</div>
 				<div class="hero-stat">
-					<b>4 uploaders</b>
+					<b>5 sources</b>
 					<span>built in, more to add</span>
 				</div>
 				<div class="hero-stat">
@@ -101,7 +101,7 @@
 		{#each sources as source}
 			<span class="source-pill"><span class="dot"></span>{source.name}</span>
 		{/each}
-		<span class="note">The Pirate Bay user pages · newest first</span>
+		<span class="note">Pirate Bay uploaders + ext.to · newest first</span>
 	</div>
 </div>
 
@@ -311,7 +311,7 @@
 			</div>
 			<div class="cta-actions">
 				<a class="btn btn-primary" href="/install/">
-					<Icon name="download" size={16} /> Install on Linux
+					<Icon name="download" size={16} /> Download Torre
 				</a>
 				<a class="btn btn-ghost" href="/docs/">Read docs</a>
 			</div>

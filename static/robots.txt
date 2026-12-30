@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://torre.app/sitemap.xml
+Sitemap: https://torresite.vercel.app/sitemap.xml
