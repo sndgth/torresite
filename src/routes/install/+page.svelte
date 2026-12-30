@@ -15,10 +15,10 @@ sh install.sh`;
 </script>
 
 <svelte:head>
-	<title>Install Torre — {site.name}</title>
+	<title>Install Torre on Linux — {site.name}</title>
 	<meta
 		name="description"
-		content="Install Torre on Linux with a user-local script, Debian package, RPM or tarball, or download the macOS and Windows installers from the latest release."
+		content="Install Torre on Linux with a user-local script, Debian package, RPM, Arch PKGBUILD or tarball. macOS and Windows installers ship with every release."
 	/>
 </svelte:head>
 

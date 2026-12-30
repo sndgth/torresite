@@ -66,10 +66,7 @@
 		globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/>',
 		lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 		arrowUp: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
-		box: '<path d="M3 7h18v14H3z"/><path d="M3 7l3-4h12l3 4"/><path d="M10 11h4"/>',
-		sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
-		moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-		paste: '<path d="M15 2H9a1 1 0 0 0-1 1v2h8V3a1 1 0 0 0-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/>'
+		box: '<path d="M3 7h18v14H3z"/><path d="M3 7l3-4h12l3 4"/><path d="M10 11h4"/>'
 	} as const;
 
 	let inner = $derived(icons[name as IconName] ?? icons.play);
